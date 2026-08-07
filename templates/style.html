@@ -1,0 +1,210 @@
+{{define "style"}}
+<style>
+  @font-face {
+    font-family: "Roboto";
+    src: url("/static/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf");
+  }
+
+  @font-face {
+    font-family: "RobotoMono";
+    src: url("/static/fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf");
+  }
+
+  @font-face {
+    font-family: "RobotoCondensed";
+    src: url("/static/fonts/Roboto_Condensed/RobotoCondensed-VariableFont_wght.ttf");
+  }
+
+  body {
+    margin: 0em;
+
+    font-family: "RobotoMono", sans-serif;
+    font-size: 2.25em;
+
+    background-color: #FAFAFA;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: inherit;
+    text-decoration-thickness: 0.075em;
+  }
+
+  h1, h2, h3, h4, p, .case-study {
+    margin: 2rem;
+  }
+
+  h1, h2 {
+    text-transform: uppercase;
+    color: #646464;
+  }
+
+  section {
+    margin: 1.25em 1.25em;
+    border-top-width: 0.1em;
+    border-top-color: #969696;
+    border-top-style: solid;
+  }
+
+  section:first-of-type {
+    border-top: none;
+  }
+
+  #intro {
+    position: relative;
+    min-height: 15em;
+    margin: 0em 0em;
+    padding: 1.25em 1.25em;
+    padding-bottom: 0em;
+  }
+
+  #intro::before {
+    content: "";
+    inset: 0;
+    display: flex;
+    position: absolute;
+    top: 0em;
+    height: 20em;
+    width: 100vw;
+    z-index: -1;
+
+    background-size: 1.4em 1.4em;
+    background-position: -0.7em -0.7em;
+    background-image:
+      linear-gradient(rgba(230, 230, 230, 1) 0.085em, transparent 0.085em),
+      linear-gradient(90deg, rgba(230, 230, 230, 1) 0.085em, transparent 0.085em);
+    mask-image: linear-gradient(black 0%, transparent 100%);
+  }
+
+  #intro h1 {    
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    text-transform: uppercase;
+    color: #646464;
+    text-align: center;
+  }
+  section h1::before,h2::before {
+    content: "// "
+  }
+
+  #intro p {
+    padding-top: 1em;
+
+    text-transform: uppercase;
+    text-align: justify;
+    text-align-last: justify;
+    font-size: 1em;
+  }
+
+  #intro #location {
+    padding: 0.5em 0em 0.75em 0em;
+
+    font-size: 0.9em;
+    color: #646464;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  #intro #location div {
+    margin: 0em 0.5em;
+  }
+
+  .case-study {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+
+    padding-top: 0.5em;
+    padding-bottom: 1em;
+
+    border-bottom-width: 0.1em;
+    border-bottom-color: #969696;
+    border-bottom-style: solid;
+  }
+
+  .case-study:last-of-type {
+    border-bottom: none;
+  }
+
+  .case-study .when-where {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    margin-bottom: 2em;
+
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  .case-study .what {
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  .case-study .more-what {
+    font-size: 0.9em;
+    line-height: 1.1em;
+  }
+
+  .seymour {
+    color: #646464;
+    font-size: 0.9em;
+    text-align: right;
+  }
+
+  #resume {
+    padding-top: 0.25em;
+  }
+
+  footer {
+    position: relative;
+    padding: 2.5em 2em 1em;
+  }
+
+  footer h3 {
+    margin: 0.2em 0em;
+  }
+
+  footer .row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  footer::before{
+    content: "";
+    inset: 0;
+    display: flex;
+    position: absolute;
+    bottom: 0em;
+    width: 100vw;
+    z-index: -1;
+    background-size: 1.4em 1.4em;
+    background-position: -0.7em -0.7em;
+    background-image:
+      linear-gradient(rgba(230, 230, 230, 0.6) 0.085em, transparent 0.085em),
+      linear-gradient(90deg, rgba(230, 230, 230, 0.6) 0.085em, transparent 0.085em);
+    mask-image: linear-gradient(transparent 0%, black 25%);
+  }
+
+  ul.gt {
+    list-style: none;
+    padding-left: 1em;
+  }
+
+  ul.gt li {
+    position: relative;
+  }
+
+  ul.gt li::before {
+    content: ">";
+    color: inherit;
+    position: absolute;
+    left: -1em;
+  }
+</style>
+{{end}}
