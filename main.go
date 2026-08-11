@@ -6,6 +6,8 @@ import (
 	"html/template"
 	"net/http"
 	"os"
+
+	"github.com/axfrancis/go-resume"
 )
 
 //go:embed templates/* static/*
@@ -36,11 +38,11 @@ func main() {
 	http.Handle("/static/",
 		http.FileServer(http.FS(assets)),
 	)
-	http.HandleFunc("/", home)
-
+	http.HandleFunc("/resume", resume.Resume)
 	http.HandleFunc("/case-studies", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/#case-studies", http.StatusMovedPermanently)
 	})
+	http.HandleFunc("/", home)
 
 	fmt.Println("Listening on :" + port)
 	http.ListenAndServe(":"+port, nil)

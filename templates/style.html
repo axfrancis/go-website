@@ -188,7 +188,7 @@
     padding: 0em;
   }
 
-  .seymour, .henry {
+  .seymour {
     color: #646464;
     font-size: 0.9em;
     text-align: right;
@@ -356,7 +356,7 @@
       flex: 1;
     }
 
-    .seymour, .henry {
+    .seymour {
       padding: 0.25em 0.5em;
     }
 
@@ -400,9 +400,14 @@
     }
   }
 
-  @media (min-width: 80000px) {
+  /* computer with mouse */
+  @media (hover: hover) and (min-width: 800px) {
     body {
       font-size: 1em;
+    }
+
+    .content {
+      align-items: center;
     }
     
     footer {
