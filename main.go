@@ -16,12 +16,14 @@ var assets embed.FS
 var templates = template.Must(template.ParseFS(assets, "templates/*"))
 
 type Page struct {
-	Title string
+	Title       string
+	Description string
 }
 
 func home(w http.ResponseWriter, r *http.Request) {
 	data := Page{
-		Title: "Anthony Francis | Senior Software Engineer | Melbourne, AU",
+		Title:       "Anthony Francis | Senior Software Engineer | Melbourne, AU",
+		Description: "Senior Software Developer with over a decade of experience architecting, transforming, and maintaining high-availability websites, servers & apps",
 	}
 	if err := templates.ExecuteTemplate(w, "home", data); err != nil {
 		fmt.Printf("home template error: %v\n", err)
@@ -31,7 +33,8 @@ func home(w http.ResponseWriter, r *http.Request) {
 
 func posCS(w http.ResponseWriter, r *http.Request) {
 	data := Page{
-		Title: "Anthony Francis | Case Study - \"Pollie\" POS Complex GST Logic",
+		Title:       "Anthony Francis | Case Study - \"Pollie\" POS Complex GST Logic",
+		Description: "Handling an unusual situation where an item is GST-exclusive, but a fee applied to it is GST-inclusive.",
 	}
 	if err := templates.ExecuteTemplate(w, "gst-cs", data); err != nil {
 		fmt.Printf("posCS template error: %v\n", err)
@@ -41,7 +44,8 @@ func posCS(w http.ResponseWriter, r *http.Request) {
 
 func valetCS(w http.ResponseWriter, r *http.Request) {
 	data := Page{
-		Title: "Anthony Francis | Case Study - Click & Collect App \"Valet\" Feature",
+		Title:       "Anthony Francis | Case Study - Click & Collect App \"Valet\" Feature",
+		Description: "An investigation into how best to reduce customer waiting time when collectiong orders.",
 	}
 	if err := templates.ExecuteTemplate(w, "valet-cs", data); err != nil {
 		fmt.Printf("valetCS template error: %v\n", err)
@@ -51,7 +55,8 @@ func valetCS(w http.ResponseWriter, r *http.Request) {
 
 func replatformCS(w http.ResponseWriter, r *http.Request) {
 	data := Page{
-		Title: "Anthony Francis | Case Study - Click & Collect App Replatform",
+		Title:       "Anthony Francis | Case Study - Click & Collect App Replatform",
+		Description: "A full replatform from a Cordova web-based app, to a React Native solution with AWS back-end.",
 	}
 	if err := templates.ExecuteTemplate(w, "replatform-cs", data); err != nil {
 		fmt.Printf("replatformCS template error: %v\n", err)
