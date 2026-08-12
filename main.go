@@ -67,7 +67,7 @@ func replatformCS(w http.ResponseWriter, r *http.Request) {
 func main() {
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "3000"
+		port = "3001"
 	}
 
 	http.Handle("/static/",

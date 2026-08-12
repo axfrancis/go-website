@@ -1,0 +1,11 @@
+{{define "scripts"}}
+<script>
+  const caseStudies = ["gst", "valet", "replatform"];
+
+  for (const caseStudy of caseStudies) {
+    document.getElementById(caseStudy).addEventListener("click", () => {
+      window.location.href = `/case-studies/${caseStudy}`;
+    });
+  }
+</script>
+{{end}}
