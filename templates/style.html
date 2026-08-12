@@ -16,38 +16,37 @@
   }
 
   body {
+    align-items: stretch;
+    background-color: #FAFAFA;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    margin: 0em;
-    background-color: #FAFAFA;
     font-family: "RobotoMono", sans-serif;
     font-size: 2.25em;
+    margin: 0em;
   }
 
   body::before {
-    content: "";
-    inset: 0;
-    display: flex;
-    position: absolute;
-    top: 0em;
-    height: 20em;
-    width: 100%;
-    z-index: -1;
-
-    background-size: 1.4em 1.4em;
-    background-position: -0.7em -0.7em;
     background-image:
       linear-gradient(rgba(230, 230, 230, 1) 0.085em, transparent 0.085em),
       linear-gradient(90deg, rgba(230, 230, 230, 1) 0.085em, transparent 0.085em);
+    background-position: -0.7em -0.7em;
+    background-size: 1.4em 1.4em;
+    content: "";
+    display: flex;
+    height: 20em;
+    inset: 0;
     mask-image: linear-gradient(black 0%, transparent 100%);
+    position: absolute;
+    top: 0em;
+    width: 100%;
+    z-index: -1;
   }
 
   a {
     color: inherit;
-    text-decoration: underline;
     text-decoration-color: inherit;
     text-decoration-thickness: 0.075em;
+    text-decoration: underline;
   }
 
   h1, h2, h3, h4, p {
@@ -55,22 +54,22 @@
   }
 
   h1, h2 {
-    text-transform: uppercase;
     color: #646464;
+    text-transform: uppercase;
   }
 
   .content {
+    align-items: stretch;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     margin: 0em 1.25em;
   }
 
   section {
-    padding: 0.25em 0em 1em;
-    border-top-width: 0.1em;
     border-top-color: #969696;
     border-top-style: solid;
+    border-top-width: 0.1em;
+    padding: 0.25em 0em 1em;
   }
 
   section:first-of-type {
@@ -78,23 +77,23 @@
   }
 
   #intro {
-    position: relative;
-    min-height: 15em;
-    margin: 0em;
-    padding: 1.25em 1.25em;
+    align-items: stretch;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    margin: 0em;
+    min-height: 15em;
+    padding: 1.25em 1.25em;
+    position: relative;
   }
 
   #intro h1 {    
-    margin-top: 1em;
-    margin-bottom: 0.5em;
-    text-transform: uppercase;
     color: #646464;
-    text-align: center;
     font-size: 4em;
     line-height: 0.8em;
+    margin-bottom: 0.5em;
+    margin-top: 1em;
+    text-align: center;
+    text-transform: uppercase;
   }
 
   section h2::before {
@@ -102,23 +101,20 @@
   }
 
   #intro p {
-    padding-top: 1em;
-
-    text-transform: uppercase;
-    text-align: justify;
-    text-align-last: justify;
     font-size: 1em;
+    padding-top: 1em;
+    text-align-last: justify;
+    text-align: justify;
+    text-transform: uppercase;
   }
 
   #intro #location {
-    padding: 0.5em 0em 0.75em 0em;
-
-    font-size: 0.9em;
     color: #646464;
-
     display: flex;
     flex-direction: row;
+    font-size: 0.9em;
     justify-content: center;
+    padding: 0.5em 0em 0.75em 0em;
   }
 
   #intro #location div {
@@ -130,23 +126,25 @@
   }
 
   .case-studies {
+    align-items: stretch;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     padding: 0em 2rem 0.5em;
   }
 
+  a.case-study-link {
+    text-decoration: inherit;
+  }
+
   .case-study {
+    border-bottom-color: #969696;
+    border-bottom-style: solid;
+    border-bottom-width: 0.1em;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-
-    padding-top: 1em;
     padding-bottom: 1em;
-
-    border-bottom-width: 0.1em;
-    border-bottom-color: #969696;
-    border-bottom-style: solid;
+    padding-top: 1em;
   }
 
   .case-study:last-of-type {
@@ -157,29 +155,27 @@
   .case-study .when-where {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-
-    margin-bottom: 1em;
-
-    text-transform: uppercase;
     font-weight: bold;
+    justify-content: space-between;
+    margin-bottom: 1em;
+    text-transform: uppercase;
   }
 
   .case-study .where {
-    padding: 0em;
     border: none;
     flex: none;
+    padding: 0em;
   }
 
   .case-study .when {
-    padding: 0em;
     border: none;
+    padding: 0em;
   }
 
   .case-study .what {
-    text-transform: uppercase;
     font-weight: bold;
     padding: 0.25em 0em;
+    text-transform: uppercase;
   }
 
   .case-study .more-what {
@@ -191,21 +187,31 @@
   .seymour {
     color: #646464;
     font-size: 0.9em;
-    text-align: right;
     padding: 0em;
+    text-align: right;
+  }
+
+  .code {
+    background-color: #333;
+    color: #EAEAEA;
+    padding: 1em;
+    font-size: 1em;
+    font-weight: 500;
+    border-radius: 0.75em;
+    margin: 2rem;
   }
 
   #resume {
-    min-height: auto;
+    align-items: stretch;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    min-height: auto;
   }
 
   #resume .column {
+    align-items: stretch;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     gap: 0.5em;
   }
 
@@ -214,14 +220,14 @@
   }
 
   #full-stack div {
+    align-items: stretch;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
   }
 
   #full-stack .yap {
-    text-align: left;
     padding-top: 0em;
+    text-align: left;
   }
 
   #layer-eight {
@@ -229,11 +235,11 @@
   }
 
   footer {
-    position: relative;
-    padding: 2.5em 1.25em 1em;
+    align-items: stretch;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    padding: 2.5em 1.25em 1em;
+    position: relative;
   }
 
   footer h3 {
@@ -247,19 +253,19 @@
   }
 
   footer::before{
-    content: "";
-    inset: 0;
-    display: flex;
-    position: absolute;
-    bottom: 0em;
-    width: 100%;
-    z-index: -1;
-    background-size: 1.4em 1.4em;
-    background-position: -0.7em -0.7em;
     background-image:
       linear-gradient(rgba(230, 230, 230, 0.6) 0.085em, transparent 0.085em),
       linear-gradient(90deg, rgba(230, 230, 230, 0.6) 0.085em, transparent 0.085em);
+    background-position: -0.7em -0.7em;
+    background-size: 1.4em 1.4em;
+    bottom: 0em;
+    content: "";
+    display: flex;
+    inset: 0;
     mask-image: linear-gradient(transparent 0%, black 25%);
+    position: absolute;
+    width: 100%;
+    z-index: -1;
   }
 
   ul.gt {
@@ -272,10 +278,10 @@
   }
 
   ul.gt li::before {
-    content: ">";
     color: inherit;
-    position: absolute;
+    content: ">";
     left: -1em;
+    position: absolute;
   }
 
   /* landscape mobile */
@@ -293,16 +299,16 @@
     }
 
     #intro {
-      flex-direction: row;
       align-items: center;
-      padding: 0em 1.5em;
-      min-height: 100vh;
+      flex-direction: row;
       font-size: 1.15em;
+      min-height: 100vh;
+      padding: 0em 1.5em;
     }
 
     #intro h1 {
-      margin-top: 0em;
       margin-bottom: 0em;
+      margin-top: 0em;
     }
 
     #intro p {
@@ -322,8 +328,8 @@
     }
 
     .case-study {
-      flex: 0 0 calc(50% - 0.5em);
       border: 0.1em solid #000;
+      flex: 0 0 calc(50% - 0.5em);
       padding: 0em;
     }
 
@@ -336,15 +342,15 @@
     }
 
     .case-study .where {
-      border-right: 0.1em solid #000;
       border-bottom: 0.1em solid #000;
-      padding: 0em 0.25em;
+      border-right: 0.1em solid #000;
       flex: 1;
+      padding: 0em 0.25em;
     }
 
     .case-study .when {
-      padding: 0em 0.25em;
       border-bottom: 0.1em solid #000;
+      padding: 0em 0.25em;
     }
 
     .case-study .what {
@@ -352,8 +358,8 @@
     }
 
     .case-study .more-what {
-      padding: 0em 0.5em 1em;
       flex: 1;
+      padding: 0em 0.5em 1em;
     }
 
     .seymour {
@@ -361,15 +367,15 @@
     }
 
     #resume {
-      min-height: 100vh;
       flex-direction: row;
       justify-content: space-between;
+      min-height: 100vh;
     }
 
     #resume .column {
       flex: 0 0 70%;
-      padding: 0em 0.5em 0em 0em;
       font-size: 1.25em;
+      padding: 0em 0.5em 0em 0em;
     }
 
     #resume p {
@@ -404,6 +410,10 @@
   @media (hover: hover) and (min-width: 800px) {
     body {
       font-size: 1em;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 1rem;
     }
 
     .content {

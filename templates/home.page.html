@@ -1,19 +1,7 @@
 {{define "home"}}
 {{template "header" .}}
   <div class="content">
-    <section id="intro">
-      <div>
-        <h1>Anthony Francis</h1>
-      </div>
-      <div>
-        <p>Senior software developer with over a decade of experience architecting, transforming, and maintaining high-availability websites, servers & apps.</p>
-        <div id="location">
-          <div>Melbourne, AU</div>
-          <div>🤝</div>
-          <div>The World</div>
-        </div>
-      </div>
-    </section>
+    {{template "intro" .}}
     <section id="case-studies">
       <h2>Case Studies</h2>
       <div class="case-studies">
@@ -24,8 +12,9 @@
           </div>
           <div class="what">"Pollie" POS Complex GST logic</div>
           <div class="more-what">Handling an unusual situation where an item is GST-exclusive, but a fee applied to it is GST-inclusive.</div>
-          <div class="seymour">&lt;!-- see more --&gt;</div>
+          <a href="/case-studies/gst" class="seymour">&lt;!-- see more --&gt;</a>
         </div>
+        </a>
         <div class="case-study">
           <div class="when-where">
             <div class="where">Officeworks</div>
@@ -33,7 +22,7 @@
           </div>
           <div class="what">Click &amp; Collect app "Valet" feature</div>
           <div class="more-what">An investigation into how best to reduce customer waiting time when collecting orders.</div>
-          <div class="seymour">&lt;!-- see more --&gt;</div>
+          <a href="/case-studies/valet" class="seymour">&lt;!-- see more --&gt;</a>
         </div>
         <div class="case-study">
           <div class="when-where">
@@ -42,7 +31,7 @@
           </div>
           <div class="what">Click &amp; Collect app replatform</div>
           <div class="more-what">A full replatform from a Cordova web-based app, to a React Native solution with AWS back-end.</div>
-          <div class="seymour">&lt;!-- see more --&gt;</div>
+          <a href="/case-studies/replatform" class="seymour">&lt;!-- see more --&gt;</a>
         </div>
       </div>
     </section>
