@@ -18,7 +18,7 @@
     display: flex;
     flex-direction: column;
     font-family: "RobotoMono", monospace;
-    font-size: 2.25em;
+    font-size: 1em;
     margin: 0em;
   }
 
@@ -41,13 +41,12 @@
 
   a {
     color: inherit;
-    text-decoration-color: inherit;
-    text-decoration-thickness: 0.075em;
     text-decoration: underline;
+    text-decoration-thickness: 0.075em;
   }
 
   h1, h2, h3, h4, p {
-    margin: 2rem;
+    margin: 0.75rem;
   }
 
   h1, h2 {
@@ -98,7 +97,7 @@
   }
 
   #intro p {
-    font-size: 1em;
+    font-size: 0.875em;
     padding-top: 1em;
     text-align-last: justify;
     text-align: justify;
@@ -126,7 +125,7 @@
     align-items: stretch;
     display: flex;
     flex-direction: column;
-    padding: 0em 2rem 0.5em;
+    padding: 0em 0.75rem 0.5em;
   }
 
   a.case-study-link {
@@ -195,7 +194,7 @@
     font-size: 1em;
     font-weight: 500;
     border-radius: 0.75em;
-    margin: 2rem;
+    margin: 0.75rem;
   }
 
   #resume {
@@ -281,13 +280,9 @@
     position: absolute;
   }
 
-  /* landscape mobile */
-  @media (hover: none) and (min-aspect-ratio: 16/9) {
-    body {
-      font-size: 1.25em;
-    }
-
-    h1, h2, h3, h4, p {
+  /* landscape phone */
+  @media (orientation: landscape) and (max-height: 500px) {
+    h1, h2, h3, h4, p, .code {
       margin: 1rem;
     }
 
@@ -403,14 +398,22 @@
     }
   }
 
-  /* computer with mouse */
-  @media (hover: hover) and (min-width: 800px) {
-    body {
+  /* wide screen: fixed 800px column */
+  @media (min-width: 840px) and (min-height: 501px) {
+    h1, h2, h3, h4, p {
+      margin: 1rem;
+    }
+
+    .case-studies {
+      padding: 0em 2rem 0.5em;
+    }
+
+    #intro p {
       font-size: 1em;
     }
 
-    h1, h2, h3, h4, p {
-      margin: 1rem;
+    .code {
+      margin: 2rem;
     }
 
     .content {
