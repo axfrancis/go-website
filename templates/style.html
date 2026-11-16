@@ -1,18 +1,15 @@
 {{define "style"}}
 <style>
-  @font-face {
-    font-family: "Roboto";
-    src: url("/static/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf");
-  }
-
+  /*
+    Roboto Mono variable, latin subset, from @fontsource-variable/roboto-mono@5.3.0
+    https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto-mono@5.3.0/files/roboto-mono-latin-wght-normal.woff2
+  */
   @font-face {
     font-family: "RobotoMono";
-    src: url("/static/fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf");
-  }
-
-  @font-face {
-    font-family: "RobotoCondensed";
-    src: url("/static/fonts/Roboto_Condensed/RobotoCondensed-VariableFont_wght.ttf");
+    font-display: swap;
+    font-style: normal;
+    font-weight: 100 700;
+    src: url("/static/fonts/roboto-mono-latin-wght-normal.woff2") format("woff2");
   }
 
   body {
@@ -20,7 +17,7 @@
     background-color: #FAFAFA;
     display: flex;
     flex-direction: column;
-    font-family: "RobotoMono", sans-serif;
+    font-family: "RobotoMono", monospace;
     font-size: 2.25em;
     margin: 0em;
   }

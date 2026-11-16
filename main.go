@@ -10,7 +10,7 @@ import (
 	"github.com/axfrancis/go-resume"
 )
 
-//go:embed templates/* static/*
+//go:embed templates static/fonts/*.woff2
 var assets embed.FS
 
 var templates = template.Must(template.ParseFS(assets, "templates/*.html", "templates/pages/*.html"))
