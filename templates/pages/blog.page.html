@@ -1,0 +1,11 @@
+{{define "blog"}}
+{{template "header" .Page}}
+  <div class="content">
+    {{template "intro"}}
+    {{range .Posts}}
+      {{template . .}}
+    {{end}}
+  </div>
+{{template "scripts"}}
+{{template "footer"}}
+{{end}}
