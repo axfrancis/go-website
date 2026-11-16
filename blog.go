@@ -61,7 +61,37 @@ func visiblePosts(all []Post, showDrafts bool) []Post {
 	return visible
 }
 
+// caseStudies returns the posts marked caseStudy, in display order.
+func caseStudies(list []Post) []Post {
+	var out []Post
+	for _, p := range list {
+		if p.CaseStudy {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// caseStudyRedirects maps the old /case-studies/{name} URLs to post slugs.
+var caseStudyRedirects = map[string]string{
+	"gst":        "pollie-pos-gst-logic",
+	"valet":      "click-and-collect-valet",
+	"replatform": "click-and-collect-replatform",
+}
+
 func registerBlog(mux *http.ServeMux, showDrafts bool) {
+	mux.HandleFunc("/case-studies", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/#case-studies", http.StatusMovedPermanently)
+	})
+	mux.HandleFunc("GET /case-studies/{name}", func(w http.ResponseWriter, r *http.Request) {
+		slug, ok := caseStudyRedirects[r.PathValue("name")]
+		if !ok {
+			http.NotFound(w, r)
+			return
+		}
+		http.Redirect(w, r, "/blog/"+slug, http.StatusMovedPermanently)
+	})
+
 	list := visiblePosts(posts, showDrafts)
 	bySlug := make(map[string]Post, len(list))
 	for _, p := range list {

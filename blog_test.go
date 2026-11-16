@@ -57,6 +57,9 @@ func TestBlogRoutes(t *testing.T) {
 		{first.Path(), http.StatusOK, "<h1>" + html.EscapeString(first.Title) + "</h1>"},
 		{"/blog/no-such-post", http.StatusNotFound, ""},
 		{"/blog/rss.xml", http.StatusOK, "<rss version=\"2.0\">"},
+		{"/case-studies", http.StatusMovedPermanently, ""},
+		{"/case-studies/gst", http.StatusMovedPermanently, ""},
+		{"/case-studies/nope", http.StatusNotFound, ""},
 	}
 	for _, tt := range tests {
 		rec := httptest.NewRecorder()
@@ -67,6 +70,18 @@ func TestBlogRoutes(t *testing.T) {
 		body, _ := io.ReadAll(rec.Body)
 		if tt.contains != "" && !strings.Contains(string(body), tt.contains) {
 			t.Errorf("%s: body missing %q", tt.path, tt.contains)
+		}
+	}
+}
+
+func TestCaseStudyRedirectsPointAtPosts(t *testing.T) {
+	published := map[string]bool{}
+	for _, p := range visiblePosts(posts, false) {
+		published[p.Slug] = true
+	}
+	for name, slug := range caseStudyRedirects {
+		if !published[slug] {
+			t.Errorf("/case-studies/%s redirects to missing post %q", name, slug)
 		}
 	}
 }

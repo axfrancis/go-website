@@ -6,15 +6,7 @@
     <h2>Blog</h2>
     <div class="case-studies">
       {{range .Posts}}
-      <a class="case-study" href="{{.Path}}">
-        <div class="when-where">
-          <div class="where">{{if .Draft}}Draft · {{end}}{{if .Where}}{{.Where}}{{else}}<time datetime="{{.Published}}">{{.Published}}</time>{{end}}</div>
-          <div class="when">{{if .When}}{{.When}}{{end}}</div>
-        </div>
-        <div class="what">{{.Title}}</div>
-        <div class="more-what">{{.Description}}</div>
-        <span class="seymour">&lt;!-- read more --&gt;</span>
-      </a>
+      {{template "post-card" .}}
       {{else}}
       <p>Nothing here yet.</p>
       {{end}}

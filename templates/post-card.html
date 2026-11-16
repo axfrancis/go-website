@@ -1,0 +1,11 @@
+{{define "post-card"}}
+<a class="case-study" href="{{.Path}}">
+  <div class="when-where">
+    <div class="where">{{if .Draft}}Draft · {{end}}{{if .Where}}{{.Where}}{{else}}<time datetime="{{.Published}}">{{.Published}}</time>{{end}}</div>
+    <div class="when">{{.When}}</div>
+  </div>
+  <div class="what">{{.Title}}</div>
+  <div class="more-what">{{.Description}}</div>
+  <span class="seymour">&lt;!-- see more --&gt;</span>
+</a>
+{{end}}
