@@ -85,6 +85,9 @@ func main() {
 	http.HandleFunc("/case-studies/valet", pageHandler(pages["valet"]))
 	http.HandleFunc("/case-studies/replatform", pageHandler(pages["replatform"]))
 
+	// SHOW_DRAFTS=1 shows draft posts; leave it unset in production.
+	registerBlog(http.DefaultServeMux, os.Getenv("SHOW_DRAFTS") == "1")
+
 	http.HandleFunc("/", pageHandler(pages["home"]))
 
 	fmt.Println("Listening on :" + port)

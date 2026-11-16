@@ -1,0 +1,15 @@
+{{define "post"}}
+{{template "header" .Page}}
+<div class="content">
+  {{template "intro"}}
+  <section class="post">
+    <h1>{{.Post.Title}}</h1>
+    {{if .Post.Where}}<h2>{{.Post.Where}} {{.Post.When}}</h2>{{end}}
+    <p class="published">
+      {{if .Post.Draft}}<strong>DRAFT</strong> · {{end}}Published <time datetime="{{.Post.Published}}">{{.Post.Published}}</time>
+    </p>
+    {{.Post.HTML}}
+  </section>
+</div>
+{{template "footer"}}
+{{end}}
