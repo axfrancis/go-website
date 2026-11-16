@@ -7,8 +7,6 @@ import (
 	"net/http"
 	"os"
 
-	// "strings"
-
 	"github.com/axfrancis/go-resume"
 )
 
@@ -21,22 +19,6 @@ type Page struct {
 	Title       string
 	Description string
 	Template    string
-}
-
-type PublishDate struct {
-	Year  int
-	Month int
-	Day   int
-}
-
-type BlogPost struct {
-	Page      Page
-	Published PublishDate
-}
-
-type BlogPosts struct {
-	Page  Page
-	Posts []BlogPost
 }
 
 func pageHandler(page Page) func(w http.ResponseWriter, r *http.Request) {
@@ -89,36 +71,6 @@ func main() {
 	http.HandleFunc("/case-studies/gst", pageHandler(pages["gst"]))
 	http.HandleFunc("/case-studies/valet", pageHandler(pages["valet"]))
 	http.HandleFunc("/case-studies/replatform", pageHandler(pages["replatform"]))
-
-	http.HandleFunc("/blog/", func(w http.ResponseWriter, r *http.Request) {
-		// path := strings.TrimPrefix(r.URL.Path, "/blog/")
-		page := BlogPosts{
-			Page: Page{
-				Title:       "Blog",
-				Description: "Blog",
-				Template:    "blog",
-			},
-			Posts: []BlogPost{
-				{
-					Page: Page{
-						Title:       "Post 1",
-						Description: "Post 1",
-						Template:    "gst-cs",
-					},
-					Published: PublishDate{
-						Year:  2026,
-						Month: 10,
-						Day:   3,
-					},
-				},
-			},
-		}
-
-		if err := templates.ExecuteTemplate(w, page.Page.Template, page); err != nil {
-			fmt.Printf("%s template error: %v\n", page.Page.Template, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-		}
-	})
 
 	http.HandleFunc("/", pageHandler(pages["home"]))
 
