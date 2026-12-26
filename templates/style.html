@@ -346,7 +346,9 @@
 
     .case-study {
       border: 0.1em solid #000;
-      flex: 0 0 calc(50% - 0.5em);
+      /* Two per row: half the row minus half the 0.25em gap. */
+      box-sizing: border-box;
+      flex: 0 0 calc(50% - 0.125em);
       padding: 0em;
     }
 
@@ -430,7 +432,7 @@
     }
 
     .case-studies {
-      padding: 0em 2rem 0.5em;
+      padding: 0em 1rem 0.5em;
     }
 
     #intro p {
@@ -460,11 +462,6 @@
 
     section {
       width: 800px;
-    }
-
-    .case-study {
-      margin-left: 1rem;
-      margin-right: 1rem;
     }
   }
 </style>
