@@ -1,6 +1,6 @@
 package main
 
-//go:generate go run ./cmd/genblog
+//go:generate go run ./cmd/blogen
 
 import (
 	"encoding/xml"

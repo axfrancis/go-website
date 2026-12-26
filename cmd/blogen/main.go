@@ -1,4 +1,4 @@
-// Command genblog writes blog_gen.go from the Markdown posts in blog/.
+// Command blogen writes blog_gen.go from the Markdown posts in blog/.
 // Run it from the module root, usually via `go generate`.
 package main
 
