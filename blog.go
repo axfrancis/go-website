@@ -60,6 +60,11 @@ func visiblePosts(all []Post, showDrafts bool) []Post {
 	return visible
 }
 
+// latestPosts returns up to n posts from list, which is newest first.
+func latestPosts(list []Post, n int) []Post {
+	return list[:min(n, len(list))]
+}
+
 // caseStudies returns the posts marked caseStudy, in display order.
 func caseStudies(list []Post) []Post {
 	var out []Post

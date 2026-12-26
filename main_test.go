@@ -39,16 +39,29 @@ func TestSiteRoutes(t *testing.T) {
 	}
 }
 
-func TestFooterListsCaseStudies(t *testing.T) {
+func TestFooterListsLatestPosts(t *testing.T) {
 	mux := newMux(false)
 	rec := httptest.NewRecorder()
-	// The 404 page has no case study cards, so any post links come from the footer.
+	// The 404 page has no post cards, so any post links come from the footer.
 	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/nope", nil))
 	body := rec.Body.String()
-	for _, p := range caseStudies(visiblePosts(posts, false)) {
+	for _, p := range latestPosts(visiblePosts(posts, false), footerPostCount) {
 		if !strings.Contains(body, `href="`+p.Path()+`"`) {
 			t.Errorf("footer missing link to %s", p.Path())
 		}
+	}
+}
+
+func TestLatestPosts(t *testing.T) {
+	list := []Post{{Slug: "d"}, {Slug: "c"}, {Slug: "b"}, {Slug: "a"}}
+	if got := latestPosts(list, 3); len(got) != 3 || got[0].Slug != "d" || got[2].Slug != "b" {
+		t.Errorf("latestPosts(4 posts, 3) = %+v", got)
+	}
+	if got := latestPosts(list[:2], 3); len(got) != 2 {
+		t.Errorf("latestPosts(2 posts, 3) = %+v", got)
+	}
+	if got := latestPosts(nil, 3); len(got) != 0 {
+		t.Errorf("latestPosts(nil, 3) = %+v", got)
 	}
 }
 

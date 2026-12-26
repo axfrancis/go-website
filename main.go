@@ -17,8 +17,11 @@ import (
 //go:embed templates static/fonts/*.woff2
 var assets embed.FS
 
-// footerPosts are the posts linked from every page's footer. newMux sets
-// it before the server starts.
+// footerPostCount is how many of the latest posts the footer links to.
+const footerPostCount = 3
+
+// footerPosts are the latest posts, linked from every page's footer. newMux
+// sets it before the server starts.
 var footerPosts []Post
 
 var templates = template.Must(template.New("").Funcs(template.FuncMap{
@@ -84,7 +87,7 @@ func newMux(showDrafts bool) *http.ServeMux {
 		},
 		CaseStudies: caseStudies(visiblePosts(posts, showDrafts)),
 	}
-	footerPosts = home.CaseStudies
+	footerPosts = latestPosts(visiblePosts(posts, showDrafts), footerPostCount)
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		render(w, http.StatusOK, home.Page.Template, home)
