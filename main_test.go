@@ -39,6 +39,19 @@ func TestSiteRoutes(t *testing.T) {
 	}
 }
 
+func TestFooterListsCaseStudies(t *testing.T) {
+	mux := newMux(false)
+	rec := httptest.NewRecorder()
+	// The 404 page has no case study cards, so any post links come from the footer.
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/nope", nil))
+	body := rec.Body.String()
+	for _, p := range caseStudies(visiblePosts(posts, false)) {
+		if !strings.Contains(body, `href="`+p.Path()+`"`) {
+			t.Errorf("footer missing link to %s", p.Path())
+		}
+	}
+}
+
 func TestStaticCacheHeader(t *testing.T) {
 	rec := httptest.NewRecorder()
 	newMux(false).ServeHTTP(rec, httptest.NewRequest("GET", "/static/fonts/roboto-mono-latin-wght-normal.woff2", nil))

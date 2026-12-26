@@ -17,7 +17,13 @@ import (
 //go:embed templates static/fonts/*.woff2
 var assets embed.FS
 
-var templates = template.Must(template.ParseFS(assets, "templates/*.html", "templates/pages/*.html"))
+// footerPosts are the posts linked from every page's footer. newMux sets
+// it before the server starts.
+var footerPosts []Post
+
+var templates = template.Must(template.New("").Funcs(template.FuncMap{
+	"footerPosts": func() []Post { return footerPosts },
+}).ParseFS(assets, "templates/*.html", "templates/pages/*.html"))
 
 // siteURL is the public origin, used for canonical and Open Graph URLs.
 const siteURL = "https://axf.id.au"
@@ -78,6 +84,7 @@ func newMux(showDrafts bool) *http.ServeMux {
 		},
 		CaseStudies: caseStudies(visiblePosts(posts, showDrafts)),
 	}
+	footerPosts = home.CaseStudies
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		render(w, http.StatusOK, home.Page.Template, home)

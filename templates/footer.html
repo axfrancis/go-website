@@ -25,12 +25,19 @@
               </li>
             </ul>
           </div>
+          <div class="footer-blog">
+            <h3><a href="/blog">Blog</a></h3>
+            <ul class="gt">
+              {{range footerPosts}}
+              <li>
+                <a href="{{.Path}}">{{.Title}}</a>
+              </li>
+              {{end}}
+            </ul>
+          </div>
           <div>
             <h3>Trivia</h3>
             <ul class="gt">
-              <li>
-                <a href="/blog">Blog</a>
-              </li>
               <li>
                 <a href="/#case-studies">Case Studies</a>
               </li>

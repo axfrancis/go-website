@@ -260,10 +260,17 @@
     margin: 0.2em 0em;
   }
 
+  /* Narrow screens: Contact and Trivia side by side, Blog underneath. */
   footer .row {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    gap: 1em;
+    grid-template-columns: auto auto;
     justify-content: space-between;
+  }
+
+  footer .footer-blog {
+    grid-column: 1 / -1;
+    order: 1;
   }
 
   footer::before{
@@ -440,6 +447,15 @@
     
     footer {
       align-items: center;
+    }
+
+    footer .row {
+      grid-template-columns: auto minmax(0, 20em) auto;
+    }
+
+    footer .footer-blog {
+      grid-column: auto;
+      order: 0;
     }
 
     section {
