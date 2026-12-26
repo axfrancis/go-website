@@ -5,7 +5,6 @@ package main
 import (
 	"encoding/xml"
 	"html/template"
-	"log/slog"
 	"net/http"
 	"time"
 )
@@ -80,13 +79,13 @@ var caseStudyRedirects = map[string]string{
 }
 
 func registerBlog(mux *http.ServeMux, showDrafts bool) {
-	mux.HandleFunc("/case-studies", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /case-studies", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/#case-studies", http.StatusMovedPermanently)
 	})
 	mux.HandleFunc("GET /case-studies/{name}", func(w http.ResponseWriter, r *http.Request) {
 		slug, ok := caseStudyRedirects[r.PathValue("name")]
 		if !ok {
-			http.NotFound(w, r)
+			notFound(w, r)
 			return
 		}
 		http.Redirect(w, r, "/blog/"+slug, http.StatusMovedPermanently)
@@ -109,7 +108,7 @@ func registerBlog(mux *http.ServeMux, showDrafts bool) {
 	}
 
 	mux.HandleFunc("GET /blog", func(w http.ResponseWriter, r *http.Request) {
-		render(w, listPage.Page.Template, listPage)
+		render(w, http.StatusOK, listPage.Page.Template, listPage)
 	})
 	mux.HandleFunc("GET /blog/{$}", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/blog", http.StatusMovedPermanently)
@@ -117,10 +116,10 @@ func registerBlog(mux *http.ServeMux, showDrafts bool) {
 	mux.HandleFunc("GET /blog/{slug}", func(w http.ResponseWriter, r *http.Request) {
 		p, ok := bySlug[r.PathValue("slug")]
 		if !ok {
-			http.NotFound(w, r)
+			notFound(w, r)
 			return
 		}
-		render(w, "post", postData{Page: p.Page(), Post: p})
+		render(w, http.StatusOK, "post", postData{Page: p.Page(), Post: p})
 	})
 
 	feed, err := rssFeed(list)
@@ -131,13 +130,6 @@ func registerBlog(mux *http.ServeMux, showDrafts bool) {
 		w.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
 		w.Write(feed)
 	})
-}
-
-func render(w http.ResponseWriter, name string, data any) {
-	if err := templates.ExecuteTemplate(w, name, data); err != nil {
-		slog.Error("template error", "template", name, "err", err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-	}
 }
 
 type rss struct {
